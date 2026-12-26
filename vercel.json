@@ -1,0 +1,35 @@
+{
+    "git": {
+        "deploymentEnabled": {
+            "main": false
+        }
+    },
+    "installCommand": "npm run vercel-install",
+    "buildCommand": "npm run vercel-build",
+    "rewrites": [
+        {
+            "source": "/click",
+            "destination": "/api/click"
+        },
+        {
+            "source": "/click/:path*",
+            "destination": "/api/click/:path*"
+        },
+        {
+            "source": "/postback",
+            "destination": "/api/postback"
+        },
+        {
+            "source": "/postback/:path*",
+            "destination": "/api/postback/:path*"
+        },
+        {
+            "source": "/t",
+            "destination": "/api/t"
+        },
+        {
+            "source": "/t/:path*",
+            "destination": "/api/t/:path*"
+        }
+    ]
+}

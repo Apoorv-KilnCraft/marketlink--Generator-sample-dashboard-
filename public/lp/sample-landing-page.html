@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/sample-pages.css">
+    <title>My First Landing Page</title>
+</head>
+
+<body>
+    <h1>My First Landing Page</h1>
+    <h2>This is a sample Landing Page from
+        <a href="https://github.com/EricFrancis12/evoclick" target="_blank" class="evoclick-link">EvoClick</a>
+    </h2>
+    <p>Click the button below to be taken to the Click URL:</p>
+    <a href="/click" class="btn">
+        Click Here
+    </a>
+    <p id="host"></p>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const hostElement = document.getElementById("host");
+            hostElement.insertAdjacentHTML("beforeend", `(${hostnameAndPort()}/click)`);
+        });
+
+        function hostnameAndPort() {
+            const { hostname, port } = window.location;
+            if (!port || port === ":") {
+                return hostname;
+            }
+            if (port[0] === ":") {
+                return `${hostname}${port}`;
+            }
+            return `${hostname}:${port}`;
+        }
+    </script>
+</body>
+
+</html>
